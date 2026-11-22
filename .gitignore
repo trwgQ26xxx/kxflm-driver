@@ -1,0 +1,8 @@
+# Build artifacts
+/DRIVER/out/
+
+# Local tests (not kept in the repository)
+/DRIVER/tests/
+
+# Python
+__pycache__/

@@ -1,0 +1,2 @@
+# Access to the Panasonic KX-FLM651/653 (04da:0f03) for the logged-in user (status read via libusb).
+SUBSYSTEM=="usb", ATTR{idVendor}=="04da", ATTR{idProduct}=="0f03", TAG+="uaccess", MODE="0660", GROUP="lp"
