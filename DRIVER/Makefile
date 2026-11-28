@@ -17,6 +17,9 @@ LDLIBS += $(STATUS_LIBS)
 
 VERSION   = 0.1.0
 
+prefix    ?= /usr
+udevdir   ?= $(prefix)/lib/udev/rules.d
+
 all: $(BIN) $(STATUS)
 
 $(OUTDIR)/%.o: src/%.c | $(OUTDIR)
@@ -30,6 +33,12 @@ $(BIN): $(OBJS)
 
 $(STATUS): $(STATUS_OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^ $(STATUS_LIBS)
+
+install: all
+	install -D -m 755 $(BIN) $(DESTDIR)$(prefix)/lib/cups/filter/rastertokxflm
+	install -D -m 755 $(STATUS) $(DESTDIR)$(prefix)/bin/kxflm-status
+	install -D -m 644 KX-FLM651.ppd $(DESTDIR)$(prefix)/share/cups/model/panasonic/KX-FLM651.ppd
+	install -D -m 644 data/70-kxflm651.rules $(DESTDIR)$(udevdir)/70-kxflm651.rules
 
 tests/mkraster: tests/mkraster.o $(OUTDIR)/geometry.o
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
@@ -55,8 +64,15 @@ rpm: dist
 		--define "_rpmdir $(CURDIR)/$(OUTDIR)" \
 		--define "_rpmfilename %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm"
 
+# Debian package: make deb (needs dpkg-dev debhelper); the .deb lands in out/
+deb:
+	dpkg-buildpackage -us -uc -b
+	mkdir -p $(OUTDIR)
+	mv ../kxflm651_$(VERSION)-1_*.deb $(OUTDIR)/
+	rm -f ../kxflm651_$(VERSION)-1_*.buildinfo ../kxflm651_$(VERSION)-1_*.changes
+
 clean:
 	rm -f tests/mkraster src/*.o tests/*.o
 	rm -rf $(OUTDIR)
 
-.PHONY: all test dist rpm clean
+.PHONY: all install test dist rpm deb clean

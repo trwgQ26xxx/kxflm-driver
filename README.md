@@ -45,6 +45,18 @@ The package installs the filter to `/usr/lib/cups/filter/`, the PPD to `/usr/sha
 `kxflm-status` to `/usr/bin/` and the udev rule. Then add the printer (USB, KX-FLM651 driver) in the CUPS
 settings. Remove the printer queue yourself if you no longer need it (`lpadmin -x KX-FLM651`).
 
+## Install / uninstall (Debian/Ubuntu)
+
+```bash
+sudo apt install build-essential debhelper dpkg-dev libcups2-dev libjbig-dev libusb-1.0-0-dev pkg-config
+cd DRIVER
+make deb                 # DRIVER/out/kxflm651_<version>-1_<arch>.deb
+sudo apt install ./out/kxflm651_0.1.0-1_*.deb
+sudo apt remove kxflm651
+```
+
+`make install [DESTDIR=... prefix=/usr]` installs the files directly (used by both the RPM and the DEB build).
+
 ## Usage
 
 ```bash

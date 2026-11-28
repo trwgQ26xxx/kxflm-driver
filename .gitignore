@@ -1,5 +1,6 @@
 # Build artifacts
 /DRIVER/out/
+/DRIVER/debian/
 
 # Local tests (not kept in the repository)
 /DRIVER/tests/

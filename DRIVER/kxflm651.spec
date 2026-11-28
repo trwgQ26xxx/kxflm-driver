@@ -31,10 +31,7 @@ The udev rule gives members of group lp and logged-in users access to the status
 %make_build
 
 %install
-install -D -m 755 out/rastertokxflm %{buildroot}%{_prefix}/lib/cups/filter/rastertokxflm
-install -D -m 644 KX-FLM651.ppd %{buildroot}%{_datadir}/cups/model/panasonic/KX-FLM651.ppd
-install -D -m 755 out/kxflm-status %{buildroot}%{_bindir}/kxflm-status
-install -D -m 644 data/70-kxflm651.rules %{buildroot}%{_udevrulesdir}/70-kxflm651.rules
+%make_install prefix=%{_prefix} udevdir=%{_udevrulesdir}
 
 %post
 %udev_rules_update
