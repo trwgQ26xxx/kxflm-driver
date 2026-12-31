@@ -1,6 +1,8 @@
-# kxflm-driver
+# Panasonic KX-FLM651 / KX-FLM653 USB Driver
 
 Open-source CUPS driver for the **Panasonic KX-FLM651 / KX-FLM653** (GDI printer, JBIG-compressed ESC stream, USB `04da:0f03`).
+
+[![Panasonic KX-FLM653](PHOTOS/KX_FLM653.JPG)](PHOTOS/KX_FLM653.JPG)
 
 ## Components
 

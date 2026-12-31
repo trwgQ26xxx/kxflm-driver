@@ -2,7 +2,7 @@
  * mock_usb.c
  *
  *  Created on: Nov 28, 2026
- *      Author: grzegorz
+ *      Author: trwgQ26xxx
  *
  * Mock of usb.c for the monitor test: successive GET_DEVICE_ID responses from the KX_MOCK_SEQ file
  * (one line = hex record or "ERR"; the last line repeats forever).
